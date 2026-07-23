@@ -1,0 +1,22 @@
+<!--
+/**
+ * OSC: same as Magento_Checkout/summary/shipping — carrier/method subtitle removed (e.g. "Flat Rate - Fixed").
+ */
+-->
+<!-- ko if: quoteIsVirtual == 0 -->
+    <tr class="totals shipping excl">
+        <th class="mark" scope="row">
+            <span class="label" data-bind="i18n: title"></span>
+        </th>
+        <td class="amount">
+            <!-- ko if: isCalculated() -->
+            <span class="price"
+                  data-bind="text: getValue(), attr: {'data-th': title}"></span>
+            <!-- /ko -->
+            <!-- ko ifnot: isCalculated() -->
+            <span class="not-calculated"
+                  data-bind="text: getValue(), attr: {'data-th': title}"></span>
+            <!-- /ko -->
+        </td>
+    </tr>
+<!-- /ko -->

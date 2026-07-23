@@ -1,0 +1,30 @@
+{
+    "name": "kinexmedia/module-checkout",
+    "description": "Kinexmedia Checkout for Magento 2 — single-page checkout with configurable fields, appearance, and order summary.",
+    "keywords": [
+        "magento 2",
+        "one step checkout",
+        "one-page checkout",
+        "checkout",
+        "kinexmedia",
+        "osc"
+    ],
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Kinexmedia\\Checkout\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Kinexmedia"
+        }
+    ]
+}

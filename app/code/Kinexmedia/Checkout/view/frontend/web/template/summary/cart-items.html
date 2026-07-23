@@ -1,0 +1,32 @@
+<!--
+  Dropdown: same pattern as Magento_Checkout/summary/cart-items.html (mageInit collapsible).
+  Line renderers: Magento UI <each> + elems().
+-->
+<div class="block items-in-cart osc-summary-cart active"
+     data-bind="mageInit: {'collapsible': {'openedState': 'active', 'active': true}}">
+    <div class="title osc-summary-cart__head" data-role="title">
+        <span class="osc-summary-cart__icon-wrap" aria-hidden="true">
+            <svg class="osc-summary-cart__icon" viewBox="0 0 24 24" focusable="false">
+                <path fill="currentColor" d="M7 4h-2l-1 2v2h2l2.2 8.6c.1.5.6.8 1.1.8h8.9c.5 0 1-.3 1.1-.8l1.4-5.5h-2.1l-1 4h-7.1l-1.5-6h11.4v-2h-12l-.5-2zm3 15c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm8 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+        </span>
+        <span class="osc-summary-cart__title">
+            <span class="osc-summary-cart__heading-text" data-bind="text: cartHeadingLabel">Cart</span>
+        </span>
+        <span class="osc-summary-chevron" aria-hidden="true"></span>
+    </div>
+
+    <div class="content minicart-items" data-role="content">
+        <div class="minicart-items-wrapper">
+            <ol class="minicart-items">
+                <each args="items()">
+                    <li class="product-item">
+                        <div class="product">
+                            <each args="$parent.elems()" render=""></each>
+                        </div>
+                    </li>
+                </each>
+            </ol>
+        </div>
+    </div>
+</div>

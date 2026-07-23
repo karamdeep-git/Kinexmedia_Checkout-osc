@@ -1,0 +1,30 @@
+<!-- ko foreach: getRegion('authentication') -->
+<!-- ko template: getTemplate() --><!-- /ko -->
+<!--/ko-->
+
+<!-- ko foreach: getRegion('messages') -->
+    <!-- ko template: getTemplate() --><!-- /ko -->
+<!--/ko-->
+
+<div class="osc-page-title">
+    <h1 data-bind="i18n: 'One Step Checkout'"></h1>
+    <p data-bind="i18n: 'Please enter your Address Information and Payment Information. If your billing address matches shipping, check &quot;My billing and shipping address are the same&quot; under Shipping Address.'"></p>
+</div>
+
+<div class="osc-wrapper">
+    <div class="osc-column osc-col-main">
+        <div class="osc-section osc-steps">
+            <ol class="opc" id="checkoutSteps">
+            <!-- ko foreach: getRegion('steps') -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+            </ol>
+        </div>
+    </div>
+
+    <div class="osc-column osc-col-sidebar">
+        <!-- ko foreach: getRegion('sidebar') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+    </div>
+</div>

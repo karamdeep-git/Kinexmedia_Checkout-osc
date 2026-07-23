@@ -1,0 +1,2138 @@
+/* ============================================================
+   Kinexmedia Checkout — Mageplaza-inspired design
+   Scoped to body.kx-osc-enabled only
+   ============================================================ */
+
+/* Shared checkout chrome (cards, sidebar, plum accent) */
+body.kx-osc-enabled.checkout-index-index {
+    --osc-plum: #674188;
+    --osc-plum-deep: #5a3775;
+    --osc-card-border: #e2e5e9;
+    --osc-card-radius: 10px;
+    --osc-card-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    --osc-sidebar-bg: #eef1f5;
+    --osc-sidebar-edge: rgba(255, 255, 255, 0.65);
+    background: #f4f6f8;
+}
+body.kx-osc-enabled.checkout-index-index .page-main {
+    background: transparent;
+}
+
+/* Hide default progress bar and estimation */
+body.kx-osc-enabled .opc-progress-bar { display: none !important; }
+body.kx-osc-enabled .opc-estimated-wrapper { display: none !important; }
+
+/* ---- Page title ---- */
+/* Top-of-checkout alerts (sidebar place order + shared osc-page-alerts model) */
+body.kx-osc-enabled .osc-checkout-top-alerts {
+    max-width: 1280px;
+    margin: 0 auto 12px;
+    padding: 12px 15px 0;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-checkout-top-alerts__item {
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #9b1c1c;
+    background: #fdecea;
+    border: 1px solid #f0b8bc;
+    border-radius: var(--osc-card-radius, 8px);
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-checkout-top-alerts__item:last-child {
+    margin-bottom: 0;
+}
+
+body.kx-osc-enabled .osc-page-title {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 15px 0;
+}
+body.kx-osc-enabled .osc-page-title h1 {
+    font-size: 28px;
+    font-weight: 400;
+    color: #333;
+    margin: 0 0 6px;
+}
+body.kx-osc-enabled .osc-page-title p {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}
+
+/* ---- Main 2-column layout ---- */
+body.kx-osc-enabled .osc-wrapper {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 28px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 15px 36px;
+}
+body.kx-osc-enabled .osc-col-main {
+    flex: 1 1 58%;
+    min-width: 0;
+    max-width: 58%;
+}
+body.kx-osc-enabled .osc-col-sidebar {
+    flex: 0 0 40%;
+    max-width: 40%;
+    /* Hyvä-style: continuous soft column for summary + CTA */
+    align-self: stretch;
+    background: var(--osc-sidebar-bg, #eef1f5);
+    border-radius: var(--osc-card-radius, 10px);
+    padding: 18px;
+    box-sizing: border-box;
+    box-shadow:
+        inset 0 1px 0 var(--osc-sidebar-edge, rgba(255, 255, 255, 0.65)),
+        0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* ---- Override default Magento wrappers ---- */
+body.kx-osc-enabled .checkout-container { max-width: 100%; margin: 0; }
+body.kx-osc-enabled .checkout-container .opc-wrapper {
+    width: 100% !important;
+    float: none !important;
+    padding-right: 0 !important;
+    order: unset;
+}
+
+/* ---- Sidebar: static inline (no modal) ---- */
+body.kx-osc-enabled .checkout-container .opc-sidebar,
+body.kx-osc-enabled .osc-sidebar-static,
+body.kx-osc-enabled #opc-sidebar {
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    position: sticky;
+    top: 16px;
+}
+body.kx-osc-enabled .modal-custom.opc-sidebar {
+    visibility: visible !important; opacity: 1 !important;
+    left: 0 !important; right: 0 !important;
+    position: sticky !important; top: 16px;
+    z-index: auto !important; overflow: visible !important; transform: none !important;
+}
+body.kx-osc-enabled .modal-custom.opc-sidebar .modal-inner-wrap {
+    transform: none !important; position: static !important;
+    max-height: none !important; overflow: visible !important;
+}
+/*
+ * Sidebar summary used to be a modal — hide that overlay only. Login modal keeps
+ * .dropdown-overlay (see Magento_Checkout/authentication.html).
+ */
+body.kx-osc-enabled .modal-custom-overlay:not(.dropdown-overlay) {
+    display: none !important;
+}
+body.kx-osc-enabled ._has-modal-custom { overflow: visible !important; }
+/* Hide duplicate header "Sign In"; "Click here to login" triggers the same modal via JS */
+body.kx-osc-enabled .authentication-wrapper {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+}
+body.kx-osc-enabled .authentication-wrapper > .action-auth-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================================
+   SIGN-IN MODAL — centered overlay + plum primary (not top-right dropdown)
+   Core checkout uses .authentication-dropdown as position:absolute under floated
+   .authentication-wrapper; UI modal moves content to .modals-wrapper — override theme.
+   ============================================================ */
+body.kx-osc-enabled .modals-wrapper aside.modal-custom.authentication-dropdown {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 92% !important;
+    max-width: 440px !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    -webkit-transform: translate(-50%, -50%) !important;
+    transform-origin: center center !important;
+    -webkit-transform-origin: center center !important;
+    text-align: left !important;
+    z-index: 10001 !important;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+body.kx-osc-enabled .modals-wrapper aside.modal-custom.authentication-dropdown._show {
+    visibility: visible !important;
+    transform: translate(-50%, -50%) !important;
+    -webkit-transform: translate(-50%, -50%) !important;
+}
+body.kx-osc-enabled .modals-wrapper aside.modal-custom.authentication-dropdown.custom-slide {
+    left: 50% !important;
+}
+body.kx-osc-enabled .modals-wrapper .modal-custom.authentication-dropdown .modal-inner-wrap {
+    position: relative;
+    padding: 20px 24px 22px;
+    border-radius: var(--osc-card-radius, 10px);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.2);
+    background: #fff;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .modals-wrapper .modal-custom.authentication-dropdown .modal-header {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    left: 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+body.kx-osc-enabled .modals-wrapper .modal-custom.authentication-dropdown .modal-header .modal-title:empty {
+    display: none;
+}
+body.kx-osc-enabled .modals-wrapper .modal-custom.authentication-dropdown .modal-header .action-close {
+    position: static;
+    margin: 0;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .block-title {
+    margin: 0 0 14px;
+    padding: 0 40px 12px 0;
+    border: none;
+    border-bottom: 1px solid #e8eaed;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .block-title strong {
+    font-weight: 600;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .field .label {
+    font-weight: 500;
+    color: #444;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .field .control .input-text {
+    border-radius: 8px;
+    border: 1px solid #d8dde3;
+    background: #fff;
+    min-height: 42px;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar > .primary {
+    float: none !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    order: 2;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar > .secondary {
+    float: none !important;
+    order: 1;
+    padding-top: 0 !important;
+    margin: 0 !important;
+    text-align: right !important;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar .action-login {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 !important;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    background: #1979c3 !important;
+    border: 1px solid #1979c3 !important;
+    color: #fff !important;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar .action-login:hover {
+    background: #006bb4 !important;
+    border-color: #006bb4 !important;
+    color: #fff !important;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar .action-login span {
+    color: #fff !important;
+}
+body.kx-osc-enabled .modals-wrapper .block-authentication .actions-toolbar .action-remind {
+    color: #2563eb;
+    font-size: 13px;
+}
+body.kx-osc-enabled .modals-wrapper .modal-custom.authentication-dropdown + .dropdown-overlay,
+body.kx-osc-enabled .dropdown-overlay.modal-custom-overlay {
+    z-index: 10000 !important;
+}
+
+/* ---- Show all steps ---- */
+body.kx-osc-enabled .osc-steps .opc { list-style: none; padding: 0; }
+body.kx-osc-enabled #checkout-step-shipping,
+body.kx-osc-enabled #checkout-step-payment,
+body.kx-osc-enabled #opc-shipping_method { display: block !important; }
+
+/* Guest email field only: hides "You can create an account after checkout." (core i18n) */
+body.kx-osc-enabled #customer-email-fieldset > .field.required > .control > span.note {
+    display: none !important;
+}
+
+/* ============================================================
+   SECTION CARD STYLING — shipping method / payment (match .osc-checkout-card)
+   ============================================================ */
+body.kx-osc-enabled .checkout-shipping-method,
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) {
+    background: #fff;
+    border: 1px solid var(--osc-card-border, #e2e5e9);
+    border-radius: var(--osc-card-radius, 10px);
+    padding: 0;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--osc-card-shadow, 0 2px 12px rgba(15, 23, 42, 0.06));
+}
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) {
+    overflow: visible;
+}
+
+body.kx-osc-enabled .checkout-shipping-method .step-title,
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) .step-title,
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) #checkout-step-payment .legend {
+    background: #674188;
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 20px;
+    margin: 0;
+    border: none;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, #73509a 0%, var(--osc-plum, #674188) 100%);
+}
+
+body.kx-osc-enabled .checkout-shipping-method .step-content,
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) .step-content,
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) #checkout-step-payment {
+    padding: 18px 20px;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ---- OSC cards: Contact / Shipping / Billing (plum header — matches billing/shipping mockup) ---- */
+body.kx-osc-enabled li.checkout-shipping-address.osc-shipping-address {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 16px;
+    overflow: visible;
+    list-style: none;
+}
+body.kx-osc-enabled .checkout-billing-address-section {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 16px;
+    list-style: none;
+}
+body.kx-osc-enabled .osc-checkout-card {
+    background: #fff;
+    border: 1px solid var(--osc-card-border, #e2e5e9);
+    border-radius: var(--osc-card-radius, 10px);
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--osc-card-shadow, 0 2px 12px rgba(15, 23, 42, 0.06));
+}
+body.kx-osc-enabled .osc-shipping-address > .osc-checkout-card:last-child,
+body.kx-osc-enabled .checkout-billing-address-section > .osc-checkout-card:last-child {
+    margin-bottom: 0;
+}
+body.kx-osc-enabled .osc-checkout-card > .step-title {
+    background: linear-gradient(180deg, #73509a 0%, var(--osc-plum, #674188) 100%);
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 18px;
+    margin: 0;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+/* Shipping & Billing: same plum header bar as other OSC cards */
+body.kx-osc-enabled .osc-checkout-card--address > .step-title,
+body.kx-osc-enabled .osc-checkout-card--billing > .step-title {
+    background: linear-gradient(180deg, #73509a 0%, var(--osc-plum, #674188) 100%);
+    color: #fff !important;
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+    padding: 14px 20px;
+    letter-spacing: 0.02em;
+    font-size: 16px;
+    font-weight: 700;
+}
+body.kx-osc-enabled .osc-checkout-card > .step-content {
+    padding: 16px;
+}
+/* Shipping & billing address: same outer padding (billing uses .osc-billing-fields-wrap on .step-content) */
+body.kx-osc-enabled .osc-checkout-card--address > #checkout-step-shipping.step-content,
+body.kx-osc-enabled .osc-checkout-card--billing > .step-content.osc-billing-fields-wrap {
+    padding: 18px 20px;
+    margin: 0;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address {
+    margin: 0;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-contact-hint {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.45;
+    margin: 0 0 12px;
+}
+body.kx-osc-enabled .osc-email-field-notes {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+body.kx-osc-enabled .osc-email-field-notes .osc-email-note {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.45;
+    margin: 0 0 4px;
+}
+body.kx-osc-enabled .osc-email-field-notes .osc-email-note:last-child {
+    margin-bottom: 0;
+}
+/* No extra gap after email hints — Luma .field margin would sit below the notes */
+body.kx-osc-enabled .osc-checkout-card--contact #customer-email-fieldset > .field.required {
+    margin-bottom: 0 !important;
+}
+body.kx-osc-enabled .osc-checkout-card--contact .form.form-login {
+    margin-bottom: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--contact #customer-email-fieldset {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+/*
+ * Core checkout reveals Password + Login when the email matches a customer (dimVisible / isPasswordVisible).
+ * Hide that block on OSC checkout regardless of JS mixin load order or cached bundles (guest UX = email + modal link only).
+ * Covers Contact card and virtual-quote email rendered under Payment (same form[data-role]).
+ */
+body.kx-osc-enabled.checkout-index-index form.form-login[data-role="email-with-possible-login"] fieldset.fieldset.hidden-fields {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    clip: rect(0, 0, 0, 0) !important;
+    position: absolute !important;
+    width: 1px !important;
+    pointer-events: none !important;
+}
+body.kx-osc-enabled .osc-contact-login-link {
+    color: #674188;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+body.kx-osc-enabled .osc-contact-login-link:hover {
+    color: #52346d;
+}
+body.kx-osc-enabled .osc-contact-logged-in {
+    margin: 0;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-contact-logged-in__name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 6px;
+    line-height: 1.35;
+}
+body.kx-osc-enabled .osc-contact-logged-in__email {
+    font-size: 14px;
+    color: #555;
+    margin: 0 0 10px;
+    word-break: break-all;
+}
+body.kx-osc-enabled .osc-contact-logged-in__hint {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    line-height: 1.45;
+}
+/* ---- Shipping & Billing address: label-above + 2-col grid (names | names, street full width, …) ---- */
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address > .fieldset,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .fieldset > fieldset.field.street,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap > fieldset.field.street {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .fieldset > .field.street.additional,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap > .field.street.additional {
+    grid-column: 1 / -1;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .fieldset > .field.region,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .fieldset > .field.region_id,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap > .field.region,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap > .field.region_id {
+    min-width: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address fieldset.field,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap fieldset.field {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address fieldset.field.street .control > .field + .field,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap fieldset.field.street .control > .field + .field {
+    margin-top: 8px;
+}
+/* Street group title (lines use floating labels below) */
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address fieldset.field.street > legend.label,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap fieldset.field.street > legend.label {
+    position: static;
+    transform: none;
+    float: none;
+    display: block;
+    margin: 0 0 8px;
+    padding: 0;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3d4a63;
+    line-height: 1.3;
+    border: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .fieldset .field:not(.choice),
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field:not(.choice) {
+    position: relative;
+    margin: 0;
+    padding-top: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address fieldset.field:not(.choice),
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap fieldset.field:not(.choice) {
+    position: relative;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .fieldset .field:not(.choice) > .control,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field:not(.choice) > .control,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address fieldset.field:not(.choice) > .control,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap fieldset.field:not(.choice) > .control {
+    margin: 0;
+}
+/* ---- Floating / outlined labels (in-field → on border when focused or filled) ---- */
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field > .label,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field > .label {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    margin: 0;
+    padding: 0 4px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5c5c5c;
+    line-height: 1.2;
+    width: auto;
+    max-width: calc(100% - 28px);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: top 0.18s ease, transform 0.18s ease, font-size 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field:focus-within > .label,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field.osc-has-value > .label,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field:focus-within > .label,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field.osc-has-value > .label {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: #2f4a6e;
+    background: #fff;
+}
+/* <select> shows visible option text — never center the label over it */
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field.osc-float-select > .label,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field.osc-float-select > .label {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: #2f4a6e;
+    background: #fff;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field .control .input-text,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field .control select,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field .control textarea,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field .control .input-text,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field .control select,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field .control textarea {
+    border: 1px solid #c8c8c8;
+    border-radius: 5px;
+    padding: 9px 10px;
+    font-size: 13px;
+    line-height: 1.35;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 38px;
+    height: auto;
+    background: #fff;
+    color: #222;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, padding 0.18s ease;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field:focus-within .control .input-text,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field:focus-within .control select,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field:focus-within .control textarea,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field.osc-has-value .control .input-text,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field.osc-has-value .control select,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field.osc-has-value .control textarea,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field:focus-within .control .input-text,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field:focus-within .control select,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field:focus-within .control textarea,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field.osc-has-value .control .input-text,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field.osc-has-value .control select,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field.osc-has-value .control textarea {
+    padding-top: 13px;
+    padding-bottom: 5px;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .osc-float-field.osc-float-select .control select,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .osc-float-field.osc-float-select .control select {
+    padding-top: 13px;
+    padding-bottom: 5px;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field .control select,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field .control select {
+    cursor: pointer;
+    appearance: auto;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field .control .input-text:focus,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field .control select:focus,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field .control textarea:focus,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field .control .input-text:focus,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field .control select:focus,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field .control textarea:focus {
+    border-color: #1979d2;
+    outline: none;
+    box-shadow: 0 0 0 1px rgba(25, 121, 210, 0.35);
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field.required > .label::after,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field.required > .label::after,
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address fieldset.field.required > legend.label::after,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap fieldset.field.required > legend.label::after {
+    color: #e02b27 !important;
+    font-weight: 600;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field .field-note,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field .field-note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #757575;
+    line-height: 1.35;
+}
+body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address .field ._with-tooltip .field-tooltip,
+body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap .field ._with-tooltip .field-tooltip {
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    margin-top: 0;
+}
+@media (max-width: 768px) {
+    body.kx-osc-enabled .osc-checkout-card--address #checkout-step-shipping .form-shipping-address > .fieldset,
+    body.kx-osc-enabled .osc-checkout-card--billing .osc-billing-fields-wrap {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) #checkout-step-payment {
+    padding: 0;
+}
+
+body.kx-osc-enabled #checkout-step-payment .legend {
+    border-bottom: none;
+    padding-bottom: 12px;
+}
+
+body.kx-osc-enabled #checkout-step-payment fieldset {
+    padding: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0;
+    border: none;
+}
+body.kx-osc-enabled #checkout-step-payment .payment-group {
+    padding: 16px;
+}
+body.kx-osc-enabled .osc-checkout-card--payment #checkout-step-payment .payment-group {
+    padding: 0;
+    margin: 0;
+}
+body.kx-osc-enabled #checkout-step-payment .opc-payment-additional {
+    padding: 0 16px 16px;
+}
+body.kx-osc-enabled .osc-checkout-card--payment #checkout-step-payment .opc-payment-additional {
+    padding: 16px 0 0;
+}
+
+/* ---- Payment Method: same card + purple header as Contact / Shipping ---- */
+body.kx-osc-enabled li.checkout-payment-method.osc-checkout-payment {
+    list-style: none;
+    background: transparent;
+    border: none;
+    margin: 0 0 16px;
+    padding: 0;
+    overflow: visible;
+}
+body.kx-osc-enabled .osc-checkout-card--payment {
+    background: #fff;
+    border: 1px solid var(--osc-card-border, #e2e5e9);
+    border-radius: var(--osc-card-radius, 10px);
+    margin-bottom: 0;
+    overflow: hidden;
+    box-shadow: var(--osc-card-shadow, 0 2px 12px rgba(15, 23, 42, 0.06));
+}
+body.kx-osc-enabled .osc-checkout-card--payment > .step-title {
+    background: linear-gradient(180deg, #73509a 0%, var(--osc-plum, #674188) 100%);
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 20px;
+    margin: 0;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body.kx-osc-enabled .osc-checkout-card--payment > .osc-payment-inline-error {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 20px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #9b1c1c;
+    background: #fdecea;
+    border-bottom: 1px solid #f0b8bc;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-checkout-card--payment > .osc-payment-inline-error .osc-payment-inline-error__text {
+    flex: 1;
+    min-width: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--payment > .osc-payment-inline-error .osc-payment-inline-error__dismiss {
+    flex-shrink: 0;
+    margin: -4px -6px -4px 0;
+    padding: 4px 10px;
+    border: none;
+    background: transparent;
+    color: #9b1c1c;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 4px;
+}
+body.kx-osc-enabled .osc-checkout-card--payment > .osc-payment-inline-error .osc-payment-inline-error__dismiss:hover {
+    background: rgba(155, 28, 28, 0.08);
+}
+body.kx-osc-enabled .osc-checkout-card--payment > #checkout-step-payment.step-content {
+    padding: 18px 20px;
+    margin: 0;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-checkout-card--payment #checkout-step-payment > fieldset > .legend {
+    display: none !important;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .payment-group > .step-title {
+    display: none !important;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .opc-payment {
+    margin: 0;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .items.payment-methods {
+    margin: 0;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method {
+    margin: 0 0 14px;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method:last-child {
+    margin-bottom: 0;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method-title {
+    padding: 0;
+    border-top: none !important;
+}
+/* Luma/Blank: remove separator line between stacked payment methods */
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method + .payment-method .payment-method-title {
+    border-top: none !important;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method-content {
+    padding: 8px 0 0 28px;
+}
+/* Billing is collected in Shipping + OSC billing section — hide per-method duplicate */
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method-billing-address,
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method-content .checkout-billing-address {
+    display: none !important;
+}
+
+/*
+ * Luma (Magento_Checkout/_payments.less) uses .payment-method-content { display: none } until .payment-method._active.
+ * On one-page checkout that can leave an empty card (KO applies _active after quote load) or odd vertical gaps.
+ * Show content for the active method always; for a single method, show without waiting for _active.
+ */
+body.kx-osc-enabled .osc-checkout-card--payment .payment-method._active .payment-method-content {
+    display: block !important;
+}
+body.kx-osc-enabled .osc-checkout-card--payment .items.payment-methods > .payment-method:only-child .payment-method-content {
+    display: block !important;
+}
+
+/* Prevent the main column from stretching to the sidebar height (avoids huge empty space above Payment). */
+body.kx-osc-enabled .osc-wrapper {
+    align-items: flex-start;
+}
+
+/* "Same as shipping" — last block inside Shipping Address card */
+body.kx-osc-enabled .osc-shipping-address .osc-billing-same-as-shipping-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+}
+body.kx-osc-enabled .osc-shipping-address .osc-billing-same-as-shipping-block input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #674188;
+    flex-shrink: 0;
+}
+body.kx-osc-enabled .osc-shipping-address .osc-billing-same-as-shipping-block label {
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* ---- Payment fieldset legend (non-OSC payment markup only) ---- */
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) #checkout-step-payment > fieldset > .legend {
+    display: none !important;
+}
+body.kx-osc-enabled .checkout-payment-method:not(.osc-checkout-payment) .payment-group > .step-title {
+    background: #674188 !important;
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 16px;
+    margin: 0;
+    border-bottom: none;
+    border-radius: 0;
+}
+
+/* ---- Sidebar / Order Summary (plum chrome aligned with .osc-checkout-card; inset rules, plum CTAs) ---- */
+/*
+ * Cart header row: also match without body.kx-osc-enabled (e.g. cached HTML missing the class while
+ * OSC KO templates still render). Scoped to checkout + OSC panel only.
+ */
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-cart > .title.osc-summary-cart__head,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-cart.block.items-in-cart > .title {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+}
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-cart__heading-text {
+    display: inline-block !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #674188 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel {
+    /* Align with .osc-checkout-card section chrome (plum headers, same border/radius) */
+    --osc-section-plum: #674188;
+    --osc-summary-navy: #1a365d;
+    --osc-summary-blue: #2b50c7;
+    --osc-summary-line: #e0e0e0;
+    --osc-summary-inline: 20px;
+    background: #fff;
+    border: 1px solid var(--osc-card-border, #e2e5e9);
+    border-radius: var(--osc-card-radius, 10px);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--osc-card-shadow, 0 2px 12px rgba(15, 23, 42, 0.06));
+}
+
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel > .title.osc-order-summary-panel__title,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel > .title.osc-order-summary-panel__title {
+    display: block;
+    background: linear-gradient(180deg, #73509a 0%, var(--osc-section-plum, #674188) 100%);
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 20px;
+    margin: 0;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    letter-spacing: 0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* No grey rule under title — plum bar meets body (matches Contact / Shipping cards) */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel > .title.osc-order-summary-panel__title::after,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel > .title.osc-order-summary-panel__title::after {
+    display: none !important;
+    content: none !important;
+}
+
+body.kx-osc-enabled .osc-order-summary-body {
+    background: #fff;
+    padding: 0;
+}
+
+body.kx-osc-enabled .osc-order-summary-body > * {
+    background: #fff;
+    border-bottom: none;
+    margin: 0;
+    position: relative;
+}
+
+/* Inset horizontal rules between Cart / Discount / Totals / Comment (not edge-to-edge) */
+body.kx-osc-enabled .osc-order-summary-body > *:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: var(--osc-summary-inline, 20px);
+    right: var(--osc-summary-inline, 20px);
+    bottom: 0;
+    height: 1px;
+    background: var(--osc-summary-line);
+    pointer-events: none;
+}
+
+body.kx-osc-enabled .osc-order-summary-body > *:last-child {
+    border-bottom: none;
+    border-radius: 0;
+}
+
+/* Flush wrappers so cart / discount align to the same 20px inset as the panel title */
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-cart.block.items-in-cart,
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount.payment-option {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* One divider only: drop full-bleed Luma/collapsible borders (keep body > *::after inset line) */
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount.payment-option,
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-title,
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .osc-summary-discount__head {
+    border: none !important;
+    box-shadow: none !important;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-content[data-role="content"] {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+/* Cart uses mageInit collapsible — do not force .content display:block !important (breaks close state) */
+
+/* Collapsible section headers (cart + discount) */
+/**
+ * Magento collapsible sets role="tablist" on the block and role="tab" on the title.
+ * Horizontal-tab styles can flex-shrink inner nodes to ~1px (icon/title/chevron invisible).
+ * Reset to a normal stacked block + full-width flex header.
+ */
+body.kx-osc-enabled .osc-summary-cart.block.items-in-cart[role="tablist"],
+body.kx-osc-enabled .opc-block-summary .osc-summary-cart[role="tablist"] {
+    display: block !important;
+    flex-direction: column !important;
+}
+body.kx-osc-enabled .osc-summary-cart > .title[role="tab"].osc-summary-cart__head,
+body.kx-osc-enabled .osc-summary-cart__head[role="tab"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: auto !important;
+    min-height: 48px !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+body.kx-osc-enabled .osc-summary-discount.discount-code[role="tablist"],
+body.kx-osc-enabled .osc-summary-discount[role="tablist"] {
+    display: block !important;
+    flex-direction: column !important;
+}
+body.kx-osc-enabled .osc-summary-discount > .payment-option-title[role="tab"],
+body.kx-osc-enabled .osc-summary-discount__head[role="tab"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: auto !important;
+    min-height: 48px !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+body.kx-osc-enabled .osc-summary-chevron {
+    margin-left: auto;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 22px !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    color: var(--osc-section-plum, #674188);
+    opacity: 0.85;
+}
+body.kx-osc-enabled .osc-summary-chevron::before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid currentColor;
+    transition: transform 0.2s ease;
+}
+body.kx-osc-enabled .osc-summary-cart.active .osc-summary-chevron::before,
+body.kx-osc-enabled .osc-summary-discount._active .osc-summary-chevron::before {
+    transform: rotate(180deg);
+}
+
+/* Blank/Luma: .items-in-cart > .title uses light strong + ::after chevron — reset for OSC */
+body.kx-osc-enabled .osc-summary-cart.block.items-in-cart > .title,
+body.kx-osc-enabled .opc-block-summary .osc-summary-cart.block.items-in-cart > .title {
+    border-bottom: none !important;
+    padding: 16px 20px !important;
+    position: relative;
+}
+body.kx-osc-enabled .osc-summary-cart.block.items-in-cart > .title::after,
+body.kx-osc-enabled .opc-block-summary .osc-summary-cart.block.items-in-cart > .title::after {
+    display: none !important;
+    content: none !important;
+}
+body.kx-osc-enabled .osc-summary-cart.block.items-in-cart > .title::before,
+body.kx-osc-enabled .opc-block-summary .osc-summary-cart.block.items-in-cart > .title::before {
+    display: none !important;
+    content: none !important;
+}
+body.kx-osc-enabled .osc-summary-cart.block.items-in-cart > .title strong {
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    color: var(--osc-summary-navy) !important;
+}
+
+body.kx-osc-enabled .osc-summary-cart__head {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px !important;
+    margin: 0 !important;
+    cursor: pointer;
+    border: none !important;
+    background: #fff;
+}
+body.kx-osc-enabled .osc-summary-cart-details {
+    display: block;
+}
+/* Legacy <details> cart (if cached); hide content only when details is closed */
+body.kx-osc-enabled .osc-summary-cart-details > summary {
+    list-style: none;
+}
+body.kx-osc-enabled .osc-summary-cart-details > summary::-webkit-details-marker,
+body.kx-osc-enabled .osc-summary-cart-details > summary::marker {
+    display: none;
+    content: '';
+}
+body.kx-osc-enabled details.osc-summary-cart-details:not([open]) .content[data-role="content"] {
+    display: none !important;
+}
+/* Open cart: show line items (collapsible adds .active when open) */
+body.kx-osc-enabled .osc-summary-cart.active > .content[data-role="content"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+body.kx-osc-enabled .osc-summary-cart__icon-wrap {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 8px;
+    background: rgba(103, 65, 136, 0.12);
+    flex: 0 0 36px !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-summary-cart__icon {
+    display: block;
+    color: var(--osc-section-plum, #674188);
+    width: 22px;
+    height: 22px;
+}
+body.kx-osc-enabled .osc-summary-cart__title {
+    flex: 1 1 auto !important;
+    /* min-width:0 + wrap let flex shrink this to ~1px; text stacked vertically and “invisible” */
+    min-width: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    align-self: center !important;
+    text-align: left;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--osc-section-plum, #674188) !important;
+    margin: 0 !important;
+    line-height: 1.3;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+body.kx-osc-enabled .osc-summary-cart__title .osc-summary-cart__heading-text {
+    display: inline-block !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+    line-height: inherit !important;
+    white-space: inherit !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: var(--osc-section-plum, #674188) !important;
+}
+body.kx-osc-enabled .osc-summary-cart__head[role="tab"] {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+/* Theme targets strong inside .title — we use span; keep parity if strong appears */
+body.kx-osc-enabled .osc-summary-cart > .title strong.osc-summary-cart__title,
+body.kx-osc-enabled .osc-summary-cart > .title .osc-summary-cart__title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--osc-section-plum, #674188) !important;
+}
+body.kx-osc-enabled .osc-summary-cart__paren,
+body.kx-osc-enabled .osc-summary-cart__count {
+    font-weight: 700 !important;
+    color: var(--osc-section-plum, #674188) !important;
+}
+
+body.kx-osc-enabled .osc-summary-discount__head {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px !important;
+    margin: 0 !important;
+    cursor: pointer;
+    border: none !important;
+    background: #fff;
+}
+body.kx-osc-enabled .osc-summary-discount__head .action-toggle {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--osc-section-plum, #674188) !important;
+    text-decoration: none !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+/* Luma adds an icon-font chevron on .action-toggle — we use .osc-summary-chevron only */
+body.kx-osc-enabled .osc-summary-discount__head .action-toggle::after,
+body.kx-osc-enabled .osc-summary-discount__head .action-toggle::before {
+    display: none !important;
+    content: none !important;
+}
+body.kx-osc-enabled .osc-summary-discount__icon-wrap {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 8px;
+    background: rgba(103, 65, 136, 0.12);
+    flex: 0 0 36px !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-summary-discount__icon {
+    display: block;
+    color: var(--osc-section-plum, #674188);
+    width: 20px;
+    height: 20px;
+}
+
+/* Cart line: square thumb | name + (qty × unit Excl. Tax) | line total */
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .product-item .product {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 6px 0 12px;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-thumb {
+    display: block;
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px;
+    flex-shrink: 0;
+    border: 1px solid var(--osc-summary-line, #e0e0e0);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f8f9fa;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-thumb .product-image-wrapper {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .product-item-details {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .product-item-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .product-item-name-block {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .product-item-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--osc-summary-navy);
+    display: block;
+    margin: 0 0 6px;
+    line-height: 1.35;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-item-meta {
+    font-size: 13px;
+    color: #3d4a5c;
+    line-height: 1.45;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-qty-x {
+    font-weight: 600;
+    color: var(--osc-summary-navy);
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-x {
+    font-weight: 600;
+    color: var(--osc-summary-navy);
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-unit-price {
+    font-weight: 700;
+    color: var(--osc-summary-navy);
+    margin-right: 6px;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-excl-tax {
+    font-size: 12px;
+    font-weight: 400;
+    color: #7a8794;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .osc-summary-line-total {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--osc-summary-navy);
+    flex-shrink: 0;
+    align-self: flex-start;
+    padding-top: 2px;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .minicart-items-wrapper {
+    padding: 0 20px 16px;
+}
+body.kx-osc-enabled .osc-order-summary-panel .osc-summary-cart .content[data-role="content"] {
+    padding-top: 0 !important;
+}
+
+body.kx-osc-enabled .opc-block-summary .table-totals .table-caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+body.kx-osc-enabled .opc-block-summary .items-in-cart:not(.osc-summary-cart),
+body.kx-osc-enabled .opc-block-summary .block.items-in-cart:not(.osc-summary-cart) {
+    padding: 14px 18px;
+}
+body.kx-osc-enabled .opc-block-summary .osc-summary-cart.block.items-in-cart {
+    padding: 0;
+}
+
+/* After static deploy, if core cart-items markup loads (no .osc-summary-cart), keep row visible */
+body.kx-osc-enabled .osc-order-summary-body .block.items-in-cart:not(.osc-summary-cart) > .title {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    padding: 16px 20px !important;
+    border-bottom: none !important;
+    position: relative;
+    cursor: pointer;
+}
+
+body.kx-osc-enabled .osc-order-summary-body .block.items-in-cart:not(.osc-summary-cart) > .title::after {
+    content: '';
+    position: absolute;
+    left: var(--osc-summary-inline, 20px);
+    right: var(--osc-summary-inline, 20px);
+    bottom: 0;
+    height: 1px;
+    background: var(--osc-summary-line, #e0e0e0);
+    pointer-events: none;
+}
+body.kx-osc-enabled .osc-order-summary-body .block.items-in-cart:not(.osc-summary-cart) > .title strong {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--osc-summary-navy) !important;
+    line-height: 1.3 !important;
+}
+
+/* 20px horizontal inset matches .osc-summary-order-comment and discount form */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals,
+body.kx-osc-enabled .osc-order-summary-panel .osc-order-summary-body .table-totals {
+    display: table !important;
+    padding: 12px 0 18px !important;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 !important;
+    border-top: none !important;
+    box-shadow: none !important;
+}
+
+/* One line only above Subtotal: section ::after already divides Discount ↔ Totals — drop theme top border */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody {
+    border-top: none !important;
+}
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:first-child > th,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:first-child > td,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:first-child > th,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:first-child > td {
+    border-top: none !important;
+    box-shadow: none !important;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals {
+    display: table !important;
+    padding: 12px var(--osc-summary-inline, 20px) 18px !important;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 !important;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals tbody {
+    display: table-row-group !important;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals tr {
+    display: table-row !important;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals th,
+body.kx-osc-enabled .opc-block-summary .table-totals td {
+    display: table-cell !important;
+}
+
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr {
+    border-bottom: 1px solid var(--osc-summary-line, #e0e0e0);
+}
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Order summary panel: same inset divider width as .osc-order-summary-body > *::after / panel title (20px each side) */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr {
+    border-bottom: none !important;
+}
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td {
+    border-bottom: none !important;
+}
+/* Two segments (first + last column) = one continuous line matching section dividers */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:first-child:not(:only-child),
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:first-child:not(:only-child),
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:first-child:not(:only-child),
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:first-child:not(:only-child) {
+    background-image: linear-gradient(
+        to right,
+        transparent 0,
+        transparent var(--osc-summary-inline, 20px),
+        var(--osc-summary-line, #e0e0e0) var(--osc-summary-inline, 20px),
+        var(--osc-summary-line, #e0e0e0) 100%
+    ) !important;
+    background-size: 100% 1px !important;
+    background-position: 0 100% !important;
+    background-repeat: no-repeat !important;
+}
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:last-child:not(:only-child),
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:last-child:not(:only-child),
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:last-child:not(:only-child),
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:last-child:not(:only-child) {
+    background-image: linear-gradient(
+        to right,
+        var(--osc-summary-line, #e0e0e0) 0,
+        var(--osc-summary-line, #e0e0e0) calc(100% - var(--osc-summary-inline, 20px)),
+        transparent calc(100% - var(--osc-summary-inline, 20px)),
+        transparent 100%
+    ) !important;
+    background-size: 100% 1px !important;
+    background-position: 0 100% !important;
+    background-repeat: no-repeat !important;
+}
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:only-child,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:only-child,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:only-child,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:only-child {
+    background-image: linear-gradient(
+        to right,
+        transparent 0,
+        transparent var(--osc-summary-inline, 20px),
+        var(--osc-summary-line, #e0e0e0) var(--osc-summary-inline, 20px),
+        var(--osc-summary-line, #e0e0e0) calc(100% - var(--osc-summary-inline, 20px)),
+        transparent calc(100% - var(--osc-summary-inline, 20px)),
+        transparent 100%
+    ) !important;
+    background-size: 100% 1px !important;
+    background-position: 0 100% !important;
+    background-repeat: no-repeat !important;
+}
+/* 3+ columns (e.g. tax breakdown): bridge between first and last segment */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:not(:first-child):not(:last-child),
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:not(:first-child):not(:last-child),
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > th:not(:first-child):not(:last-child),
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr:not(:last-child) > td:not(:first-child):not(:last-child) {
+    background-image: linear-gradient(
+        to right,
+        var(--osc-summary-line, #e0e0e0) 0,
+        var(--osc-summary-line, #e0e0e0) 100%
+    ) !important;
+    background-size: 100% 1px !important;
+    background-position: 0 100% !important;
+    background-repeat: no-repeat !important;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr th.mark,
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr td.mark,
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr td {
+    padding: 12px 0;
+    border: none;
+    font-size: 14px;
+    color: #3d4a5c;
+    vertical-align: top;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr th.mark,
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr td.mark {
+    text-align: left;
+    font-weight: 400;
+}
+body.kx-osc-enabled .opc-block-summary .table-totals tbody tr td.amount {
+    text-align: right;
+    font-weight: 400;
+}
+
+/* Fallback if core shipping template is cached (method title e.g. Flat Rate - Fixed) */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tr.totals.shipping .mark span.value,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tr.totals.shipping .mark span.value {
+    display: none !important;
+}
+
+body.kx-osc-enabled .opc-block-summary .table-totals .grand.totals th.mark,
+body.kx-osc-enabled .opc-block-summary .table-totals .grand.totals td.mark,
+body.kx-osc-enabled .opc-block-summary .table-totals .grand.totals td.amount {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border-top: 1px solid var(--osc-summary-line, #e0e0e0);
+    font-size: 15px;
+}
+
+/* Panel: line above Grand Total = previous row’s bottom divider only (matches section separators) */
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals .grand.totals th.mark,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals .grand.totals td.mark,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals .grand.totals td.amount,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals .grand.totals th.mark,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals .grand.totals td.mark,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals .grand.totals td.amount {
+    border-top: none !important;
+}
+
+body.kx-osc-enabled .opc-block-summary .grand.totals .mark strong,
+body.kx-osc-enabled .opc-block-summary .grand.totals .amount .price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #3d4a5c;
+}
+
+/* Cart block: never collapse (themes often hide .items-in-cart in sidebar) */
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-cart.block.items-in-cart,
+.checkout-index-index .osc-order-summary-body .osc-summary-cart {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-cart.active > .content[data-role="content"],
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .osc-summary-cart.active > .content[data-role="content"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Totals + order comment share the same horizontal inset (theme tables often zero-out cell padding) */
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel table.table-totals,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .data.table.table-totals {
+    padding: 12px 0 18px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr th.mark,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr td.mark,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr td.amount,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .table-totals tbody tr td,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr th.mark,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr td.mark,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr td.amount,
+body.kx-osc-enabled .opc-block-summary.osc-order-summary-panel .table-totals tbody tr td {
+    padding-left: var(--osc-summary-inline, 20px) !important;
+    padding-right: var(--osc-summary-inline, 20px) !important;
+}
+
+/* Discount form inside order summary */
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-content {
+    padding: 0 20px 18px !important;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount form.form-discount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-inner {
+    flex: 1 1 160px;
+    max-width: none;
+    margin: 0;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-inner .field .label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5a6570;
+    margin-bottom: 6px;
+    clip: auto;
+    height: auto;
+    width: auto;
+    position: static;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-inner .field .control input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #cfd6df;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .payment-option-inner .field .control input:focus {
+    border-color: #674188;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(103, 65, 136, 0.22);
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .actions-toolbar {
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .actions-toolbar .action-apply,
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .actions-toolbar .action-cancel {
+    height: 42px !important;
+    min-width: 88px;
+    background: #674188 !important;
+    color: #fff !important;
+    border: 1px solid #674188 !important;
+    border-radius: 6px !important;
+    padding: 0 22px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 40px !important;
+    margin-top: 7px !important;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .actions-toolbar .action-apply:hover,
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .actions-toolbar .action-cancel:hover {
+    background: #5a3775 !important;
+    border-color: #5a3775 !important;
+}
+body.kx-osc-enabled .osc-order-summary-body .osc-summary-discount .osc-discount-captcha {
+    margin-top: 8px;
+}
+
+/* Order comment inside summary — align title/field with totals (strip Luma .field inset) */
+body.kx-osc-enabled .osc-summary-order-comment,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-order-comment {
+    padding: 16px var(--osc-summary-inline, 20px) 20px !important;
+    margin: 0 !important;
+    background: #fff;
+    border: none;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-summary-order-comment .osc-section-title,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-order-comment .osc-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #674188;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+}
+body.kx-osc-enabled .osc-summary-order-comment .field,
+body.kx-osc-enabled .osc-summary-order-comment .field.choice,
+body.kx-osc-enabled .osc-summary-order-comment .field .control,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-order-comment .field,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-order-comment .field.choice,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-order-comment .field .control {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100%;
+}
+body.kx-osc-enabled .osc-summary-order-comment .osc-comments-field textarea,
+.checkout-index-index .opc-block-summary.osc-order-summary-panel .osc-summary-order-comment textarea {
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #fafbfc;
+    border: 1px solid #cfd6df;
+    border-radius: 6px;
+}
+
+/* ---- Shipping info in sidebar ---- */
+body.kx-osc-enabled .opc-block-shipping-information {
+    display: none;
+}
+
+/* ---- Coupon in main column only (sidebar uses osc-summary-discount template) ---- */
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 8px 0 0;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-title {
+    display: none !important;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-content {
+    display: block !important;
+    padding: 0;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) form.form-discount {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 65%;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-inner .field {
+    margin: 0;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-inner .field .label {
+    display: none;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-inner .field .control input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .payment-option-inner .field .control input:focus {
+    border-color: #674188;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .actions-toolbar {
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .actions-toolbar .primary {
+    margin: 0;
+    padding: 0;
+    float: none;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .actions-toolbar .action-apply,
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .actions-toolbar .action-cancel {
+    height: 42px !important;
+    background: #2b50c7 !important;
+    color: #fff !important;
+    border: 1px solid #2b50c7 !important;
+    border-radius: 6px !important;
+    padding: 0 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    line-height: 42px !important;
+    box-sizing: border-box;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .actions-toolbar .action-apply:hover,
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .actions-toolbar .action-cancel:hover {
+    background: #243d9e !important;
+    border-color: #243d9e !important;
+}
+body.kx-osc-enabled .osc-col-main .discount-code:not(.osc-summary-discount) .message {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* ---- Newsletter / Order comments sections ---- */
+body.kx-osc-enabled .osc-extra-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+body.kx-osc-enabled .osc-section-title {
+    font-size: 14px; font-weight: 600; color: #333; margin-bottom: 10px;
+}
+body.kx-osc-enabled .osc-newsletter-field {
+    display: flex; align-items: center; gap: 8px;
+}
+body.kx-osc-enabled .osc-newsletter-field .checkbox {
+    width: 16px; height: 16px; accent-color: #674188;
+}
+body.kx-osc-enabled .osc-newsletter-field .label { font-size: 13px; color: #555; cursor: pointer; }
+body.kx-osc-enabled .osc-comments-field .label { font-size: 13px; color: #555; margin-bottom: 6px; display: block; }
+body.kx-osc-enabled .osc-comments-field textarea {
+    width: 100%; border: 1px solid #d0d0d0; border-radius: 4px;
+    padding: 8px 10px; font-size: 13px; resize: vertical; min-height: 70px; font-family: inherit;
+}
+body.kx-osc-enabled .osc-comments-field textarea:focus {
+    border-color: #674188; outline: none; box-shadow: 0 0 0 2px rgba(103, 65, 136, 0.2);
+}
+
+/* ============================================================
+   SIDEBAR PLACE ORDER
+   ============================================================ */
+body.kx-osc-enabled .osc-sidebar-place-order {
+    margin-top: 14px;
+    padding: 0;
+}
+
+body.kx-osc-enabled .osc-sidebar-place-order .osc-place-order-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(180deg, #73509a 0%, var(--osc-plum, #674188) 100%);
+    color: #fff;
+    border: none;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-radius: var(--osc-card-radius, 10px);
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(103, 65, 136, 0.35);
+}
+body.kx-osc-enabled .osc-sidebar-place-order .osc-place-order-btn:hover {
+    background: linear-gradient(180deg, #674188 0%, var(--osc-plum-deep, #5a3775) 100%);
+    box-shadow: 0 6px 18px rgba(103, 65, 136, 0.38);
+    color: #fff;
+}
+body.kx-osc-enabled .osc-sidebar-place-order .osc-place-order-btn:disabled {
+    background: #bbb;
+    border-color: #bbb;
+    color: #fff;
+    cursor: not-allowed;
+}
+
+/* Hide original Place Order inside payment method — keep in DOM for programmatic click */
+body.kx-osc-enabled .payment-method-content .actions-toolbar {
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ---- Terms & Conditions in sidebar ---- */
+body.kx-osc-enabled .osc-sidebar-agreements {
+    margin: 12px 0;
+}
+
+body.kx-osc-enabled .osc-sidebar-agreements .checkout-agreements .checkout-agreement {
+    margin-bottom: 8px;
+}
+
+body.kx-osc-enabled .osc-sidebar-agreements .checkout-agreement.field.choice {
+    display: flex; align-items: flex-start; gap: 8px;
+}
+
+body.kx-osc-enabled .osc-sidebar-agreements .checkout-agreement input[type="checkbox"] {
+    width: 16px; height: 16px; margin-top: 2px; accent-color: #674188; flex-shrink: 0;
+}
+
+body.kx-osc-enabled .osc-sidebar-agreements .action-show {
+    background: none; border: none; padding: 0;
+    color: #674188; font-size: 13px; text-decoration: underline; cursor: pointer; text-align: left;
+}
+
+/* ---- Shipping methods: flat list — no inner lines (match Contact / Address card body) ---- */
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method,
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method tbody,
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method tbody tr,
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method tbody td,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody td {
+    border: none !important;
+    box-shadow: none !important;
+}
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method tbody td,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody td,
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method tbody th,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody th {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+body.kx-osc-enabled li.osc-shipping-method #checkout-shipping-method-load,
+body.kx-osc-enabled li.osc-shipping-method #onepage-checkout-shipping-method-additional-load,
+body.kx-osc-enabled .checkout-shipping-method #checkout-shipping-method-load,
+body.kx-osc-enabled .checkout-shipping-method #onepage-checkout-shipping-method-additional-load {
+    border: none !important;
+    box-shadow: none !important;
+}
+body.kx-osc-enabled .checkout-shipping-method #checkout-step-shipping_method,
+body.kx-osc-enabled .checkout-shipping-method form.methods-shipping,
+body.kx-osc-enabled .checkout-shipping-method form.methods-shipping fieldset {
+    border: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+body.kx-osc-enabled .checkout-shipping-method form.methods-shipping {
+    padding-bottom: 0 !important;
+}
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method {
+    margin: 0 !important;
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+body.kx-osc-enabled .methods-shipping .row { padding: 0 !important; }
+/* Same vertical rhythm as payment methods (.osc-checkout-card--payment .payment-method { margin-bottom: 14px }) */
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr.row td {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1.35;
+    vertical-align: middle;
+}
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr.row + tr.row td,
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr.row-error + tr.row td {
+    padding-top: 14px !important;
+}
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr.row td input[type="radio"] {
+    margin-top: 0;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr.row-error td {
+    padding-top: 8px !important;
+    padding-bottom: 0 !important;
+}
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method tbody tr.row + tr.row-error td {
+    padding-top: 8px !important;
+}
+
+/* Remove stray divider (theme HR / pseudo / last-row hairline) inside Shipping Methods card */
+body.kx-osc-enabled .checkout-shipping-method .step-content hr,
+body.kx-osc-enabled .checkout-shipping-method .methods-shipping hr {
+    display: none !important;
+}
+body.kx-osc-enabled .checkout-shipping-method tbody tr:last-child th,
+body.kx-osc-enabled .checkout-shipping-method tbody tr:last-child td {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+/* Main column: hide duplicate carrier label (Flat Rate / Table Rate) — price + method title are enough */
+body.kx-osc-enabled .checkout-shipping-method .table-checkout-shipping-method .col-carrier,
+body.kx-osc-enabled li.osc-shipping-method .table-checkout-shipping-method .col-carrier {
+    display: none !important;
+}
+
+/* Outer <li> should not add a second box/line around the card */
+body.kx-osc-enabled li.osc-shipping-method {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    border: none !important;
+    background: transparent;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    body.kx-osc-enabled .osc-wrapper { flex-direction: column !important; }
+    body.kx-osc-enabled .osc-col-main,
+    body.kx-osc-enabled .osc-col-sidebar { flex: 0 0 100% !important; max-width: 100% !important; }
+    body.kx-osc-enabled .osc-col-sidebar {
+        padding: 14px;
+        border-radius: 8px;
+    }
+    body.kx-osc-enabled .modal-custom.opc-sidebar,
+    body.kx-osc-enabled .osc-sidebar-static,
+    body.kx-osc-enabled #opc-sidebar { position: static !important; }
+}
+
+body.kx-osc-enabled .checkout-container .loading-mask { z-index: 999; }
+body.kx-osc-enabled .no-quotes-block { margin: 0; padding: 16px; }
+
+/* ============================================================
+   INLINE CART EDITING — qty +/- and remove buttons
+   ============================================================ */
+body.kx-osc-enabled .product-item-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+body.kx-osc-enabled .product-item-name-block {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+body.kx-osc-enabled .product-item-name-block .product-item-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+body.kx-osc-enabled .details-qty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #666;
+}
+body.kx-osc-enabled .details-qty .label {
+    font-size: 12px;
+    color: #999;
+}
+body.kx-osc-enabled .osc-qty-controls {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d0d0d0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+body.kx-osc-enabled .osc-qty-btn {
+    width: 26px;
+    height: 26px;
+    background: #f5f5f5;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+    color: #333;
+    padding: 0;
+    transition: background 0.15s;
+}
+body.kx-osc-enabled .osc-qty-btn:hover {
+    background: #e0e0e0;
+}
+body.kx-osc-enabled .osc-qty-btn:disabled {
+    color: #ccc;
+    cursor: not-allowed;
+}
+body.kx-osc-enabled .osc-qty-value {
+    display: inline-block;
+    width: 30px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border-left: 1px solid #d0d0d0;
+    border-right: 1px solid #d0d0d0;
+    line-height: 26px;
+}
+
+body.kx-osc-enabled .product-item-inner .subtotal {
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* Delete button (trash icon) — right end of the Qty row */
+body.kx-osc-enabled .osc-delete-btn {
+    margin-left: 6px;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #b0b0b0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s;
+    flex-shrink: 0;
+}
+body.kx-osc-enabled .osc-delete-btn:hover {
+    color: #e53935;
+}
+body.kx-osc-enabled .osc-delete-btn svg {
+    display: block;
+}
+
+/* ---- View Details (product options) ---- */
+body.kx-osc-enabled .osc-item-options {
+    padding: 4px 0 2px;
+    font-size: 12px;
+}
+body.kx-osc-enabled .osc-options-toggle {
+    display: none;
+}
+body.kx-osc-enabled .osc-options-content {
+    display: none;
+}
+body.kx-osc-enabled .osc-item-options .item-options {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #666;
+}
+body.kx-osc-enabled .osc-item-options .item-options dt {
+    font-weight: 600;
+    float: left;
+    margin-right: 4px;
+}
+body.kx-osc-enabled .osc-item-options .item-options dd {
+    margin: 0 0 2px;
+}

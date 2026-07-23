@@ -1,0 +1,65 @@
+<!-- ko foreach: getRegion('before_details') -->
+    <!-- ko template: getTemplate() --><!-- /ko -->
+<!-- /ko -->
+
+<div class="product-item-details osc-summary-item-details">
+    <div class="product-item-inner">
+        <div class="product-item-name-block">
+            <strong class="product-item-name" data-bind="text: $parent.name"></strong>
+            <!-- ko ifnot: isInlineCartEditEnabled() -->
+            <div class="osc-summary-item-meta">
+                <span class="osc-summary-qty-x" data-bind="text: getItemQtyDisplay($parent)"></span><span class="osc-summary-x"> x </span><strong class="osc-summary-unit-price" data-bind="text: getFormattedPrice($parent.price)"></strong>
+                <span class="osc-summary-excl-tax" data-bind="i18n: 'Excl. Tax'"></span>
+            </div>
+            <!-- /ko -->
+            <!-- ko if: isInlineCartEditEnabled() -->
+            <div class="osc-summary-item-meta osc-inline-unit-price">
+                <strong class="osc-summary-unit-price" data-bind="text: getFormattedPrice($parent.price)"></strong>
+                <span class="osc-summary-excl-tax" data-bind="i18n: 'Excl. Tax'"></span>
+            </div>
+            <div class="details-qty">
+                <span class="label" data-bind="i18n: 'Qty'"></span>
+                <span class="osc-qty-controls">
+                    <button type="button" class="osc-qty-btn osc-qty-minus" data-bind="click: function () { decrementQty($parent); }, disable: isUpdating() || getItemQty($parent) <= 1" aria-label="Decrease quantity">−</button>
+                    <span class="osc-qty-value" data-bind="text: getItemQtyDisplay($parent)"></span>
+                    <button type="button" class="osc-qty-btn osc-qty-plus" data-bind="click: function () { incrementQty($parent); }, disable: isUpdating()" aria-label="Increase quantity">+</button>
+                </span>
+                <button type="button" class="osc-delete-btn" data-bind="click: function () { removeItem($parent); }, disable: isUpdating()" title="Remove item" aria-label="Remove item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                </button>
+            </div>
+            <!-- /ko -->
+        </div>
+        <div class="subtotal osc-summary-line-total">
+            <span class="cart-price" data-bind="text: getFormattedRowTotal($parent)"></span>
+        </div>
+    </div>
+
+    <!-- ko if: $parent.options && $parent.options.length > 0 -->
+    <div class="product options osc-item-options">
+        <span class="osc-options-toggle" data-bind="click: function() { $data._optionsVisible = !$data._optionsVisible; }">
+            <span data-bind="i18n: 'View Details'"></span>
+            <span class="osc-toggle-arrow">&#9662;</span>
+        </span>
+        <div class="osc-options-content">
+            <dl class="item-options">
+                <!-- ko foreach: $parent.options -->
+                <dt class="label" data-bind="text: $data.label"></dt>
+                <dd class="values">
+                    <!-- ko if: $data.full_view -->
+                    <span data-bind="html: $data.full_view"></span>
+                    <!-- /ko -->
+                    <!-- ko ifnot: $data.full_view -->
+                    <span data-bind="html: $data.value"></span>
+                    <!-- /ko -->
+                </dd>
+                <!-- /ko -->
+            </dl>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+
+<!-- ko foreach: getRegion('after_details') -->
+    <!-- ko template: getTemplate() --><!-- /ko -->
+<!-- /ko -->

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kinexmedia>
+            <checkout>
+                <!-- Core checkout features enabled by default. -->
+                <enable_osc>1</enable_osc>
+                <!-- When 1 + OSC on: restrict checkout to payment_allowlist codes (comma-separated, lowercase). -->
+                <!-- Default 0: use all methods enabled in Stores → Sales → Payment Methods (avoid empty checkout). -->
+                <enable_payment_allowlist>0</enable_payment_allowlist>
+                <payment_allowlist>checkmo,banktransfer,cashondelivery</payment_allowlist>
+                <enable_guest_checkout>1</enable_guest_checkout>
+                <enable_ajax_updates>1</enable_ajax_updates>
+                <enable_inline_cart_edit>1</enable_inline_cart_edit>
+                <enable_coupon>1</enable_coupon>
+                <enable_newsletter>0</enable_newsletter>
+                <enable_order_comments>1</enable_order_comments>
+                <!-- Address field visibility on the merged checkout form. Not admin-editable; change here if needed. -->
+                <show_email>1</show_email>
+                <show_firstname>1</show_firstname>
+                <show_lastname>1</show_lastname>
+                <show_company>0</show_company>
+                <show_street>1</show_street>
+                <show_city>1</show_city>
+                <show_region>1</show_region>
+                <show_postcode>1</show_postcode>
+                <show_country>1</show_country>
+                <show_telephone>1</show_telephone>
+            </checkout>
+        </kinexmedia>
+    </default>
+</config>

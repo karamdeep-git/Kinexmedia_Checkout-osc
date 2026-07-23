@@ -1,0 +1,57 @@
+<!--
+/**
+ * One Step Checkout — payment block matches Contact / Shipping card chrome (purple title bar).
+ */
+-->
+<li id="payment" role="presentation" class="checkout-payment-method osc-checkout-payment" data-bind="fadeVisible: isVisible">
+    <div class="osc-checkout-card osc-checkout-card--payment">
+        <div class="step-title" translate="'Payment Method'" data-role="title"></div>
+        <!-- ko if: oscPaymentMissingMessage() && oscPaymentMissingMessage().length -->
+        <div class="osc-payment-inline-error" role="alert" aria-live="polite">
+            <span class="osc-payment-inline-error__text" data-bind="text: oscPaymentMissingMessage"></span>
+            <button type="button"
+                    class="osc-payment-inline-error__dismiss"
+                    data-bind="
+                        click: dismissOscPaymentMissingError,
+                        attr: { title: $t('Close'), 'aria-label': $t('Close') }
+                    ">&times;</button>
+        </div>
+        <!-- /ko -->
+        <div id="checkout-step-payment"
+             class="step-content"
+             data-role="content"
+             role="tabpanel"
+             aria-hidden="false">
+            <!-- ko if: (quoteIsVirtual) -->
+                <!-- ko foreach: getRegion('customer-email') -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                <!--/ko-->
+            <!--/ko-->
+            <form id="co-payment-form" class="form payments" novalidate="novalidate">
+                <input data-bind='attr: {value: getFormKey()}' type="hidden" name="form_key">
+                <fieldset class="fieldset">
+                    <legend class="legend">
+                        <span data-bind="i18n: 'Payment Information'"></span>
+                    </legend>
+                    <!-- ko foreach: getRegion('place-order-captcha') -->
+                        <!-- ko template: getTemplate() --><!-- /ko -->
+                    <!-- /ko -->
+                    <!-- ko foreach: getRegion('beforeMethods') -->
+                        <!-- ko template: getTemplate() --><!-- /ko -->
+                    <!-- /ko -->
+                    <div id="checkout-payment-method-load" class="opc-payment" data-bind="visible: isPaymentMethodsAvailable">
+                        <!-- ko foreach: getRegion('payment-methods-list') -->
+                            <!-- ko template: getTemplate() --><!-- /ko -->
+                        <!-- /ko -->
+                    </div>
+                    <div class="no-quotes-block" data-bind="visible: isPaymentMethodsAvailable() == false">
+                        <!-- ko i18n: 'No Payment method available.'--><!-- /ko -->
+                    </div>
+                    <!-- ko foreach: getRegion('afterMethods') -->
+                        <!-- ko template: getTemplate() --><!-- /ko -->
+                    <!-- /ko -->
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</li>

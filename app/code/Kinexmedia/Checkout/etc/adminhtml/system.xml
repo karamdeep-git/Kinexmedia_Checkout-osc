@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="kinexmedia" translate="label" type="text" sortOrder="307" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Kinexmedia Checkout</label>
+            <tab>sales</tab>
+            <resource>Kinexmedia_Checkout::config</resource>
+
+            <group id="checkout" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Checkout Settings</label>
+                <field id="enable_osc" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Kinexmedia Checkout</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Merges the shipping and payment steps into a single checkout page. When disabled, storefront checkout reverts to the default Magento two-step checkout.</comment>
+                </field>
+                <field id="enable_guest_checkout" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allow Guest Checkout</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="enable_ajax_updates" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Ajax Shipping/Rate Updates</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Updates shipping methods and totals without a full page reload as the address is filled in.</comment>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="enable_inline_cart_edit" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Inline Cart Editing</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Allows quantity changes and item removal directly from the order summary sidebar.</comment>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="enable_coupon" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Discount Code Field</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="enable_newsletter" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Newsletter Subscription Checkbox</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="enable_order_comments" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Order Comments Box</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="enable_payment_allowlist" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Restrict Payment Methods</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When Yes, checkout only shows the payment methods listed below (still subject to Stores &gt; Configuration &gt; Sales &gt; Payment Methods). When No, all store-enabled methods show.</comment>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                    </depends>
+                </field>
+                <field id="payment_allowlist" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allowed Payment Method Codes</label>
+                    <comment>Comma-separated, lowercase payment method codes, e.g. "checkmo,banktransfer,cashondelivery".</comment>
+                    <depends>
+                        <field id="enable_osc">1</field>
+                        <field id="enable_payment_allowlist">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

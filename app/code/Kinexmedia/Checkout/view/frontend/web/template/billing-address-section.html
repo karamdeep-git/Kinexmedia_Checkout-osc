@@ -1,0 +1,10 @@
+<li class="checkout-billing-address-section osc-billing-section" data-bind="visible: showBillingSection">
+    <div class="osc-checkout-card osc-checkout-card--billing">
+        <div class="step-title" data-bind="i18n: 'Billing Address'"></div>
+        <div class="step-content osc-billing-fields-wrap">
+            <!-- ko foreach: getRegion('osc-billing-fields') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!-- /ko -->
+        </div>
+    </div>
+</li>

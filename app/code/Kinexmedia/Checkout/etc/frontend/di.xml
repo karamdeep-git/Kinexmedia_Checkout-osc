@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Magento\Checkout\Model\CompositeConfigProvider">
+        <arguments>
+            <argument name="configProviders" xsi:type="array">
+                <item name="kinexmedia_checkout_config_provider" xsi:type="object">
+                    Kinexmedia\Checkout\Model\CheckoutConfigProvider
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="kinexmedia_checkout_layout_processor"
+                type="Kinexmedia\Checkout\Plugin\Checkout\LayoutProcessorPlugin"
+                sortOrder="99999"/>
+    </type>
+
+    <type name="Magento\Checkout\Controller\Index\Index">
+        <plugin name="kinexmedia_checkout_checkout_index"
+                type="Kinexmedia\Checkout\Plugin\Checkout\CheckoutIndexPlugin"
+                sortOrder="10"/>
+    </type>
+
+    <type name="Magento\Checkout\Helper\Data">
+        <plugin name="kinexmedia_checkout_guest_checkout"
+                type="Kinexmedia\Checkout\Plugin\Checkout\GuestCheckoutPlugin"
+                sortOrder="10"/>
+    </type>
+
+    <type name="Magento\Checkout\Model\DefaultConfigProvider">
+        <plugin name="kinexmedia_checkout_payment_allowlist"
+                type="Kinexmedia\Checkout\Plugin\Checkout\DefaultConfigProviderPlugin"
+                sortOrder="100"/>
+    </type>
+
+    <type name="Magento\Quote\Model\PaymentMethodManagement">
+        <plugin name="kinexmedia_checkout_payment_allowlist_quote"
+                type="Kinexmedia\Checkout\Plugin\Quote\PaymentMethodManagementPlugin"
+                sortOrder="100"/>
+    </type>
+
+</config>

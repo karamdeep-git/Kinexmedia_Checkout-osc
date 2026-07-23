@@ -1,0 +1,14 @@
+<div class="osc-sidebar-place-order">
+    <div class="osc-sidebar-agreements" data-bind="visible: true">
+    </div>
+
+    <button type="button"
+            class="osc-place-order-btn"
+            data-bind="
+                click: placeOrder,
+                css: { disabled: isProcessing() },
+                attr: { title: getButtonLabel() }
+            ">
+        <span data-bind="text: isProcessing() ? 'Processing...' : getButtonLabel()"></span>
+    </button>
+</div>

@@ -1,0 +1,10 @@
+<!--
+/**
+ * Top-of-checkout notices (agreements, shipping save errors, etc.).
+ */
+-->
+<!-- ko if: pageMessage() && pageMessage().length -->
+<div class="osc-checkout-top-alerts" role="alert" aria-live="polite">
+    <div class="osc-checkout-top-alerts__item" data-bind="text: pageMessage"></div>
+</div>
+<!-- /ko -->

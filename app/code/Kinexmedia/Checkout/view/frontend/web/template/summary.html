@@ -1,0 +1,13 @@
+<!--
+/**
+ * One Step Checkout — order summary panel (cart, discount, totals, order comment).
+ */
+-->
+<div class="opc-block-summary osc-order-summary-panel" data-bind="blockLoader: isLoading">
+    <span class="title osc-order-summary-panel__title" data-bind="i18n: 'Order Summary'"></span>
+    <div class="osc-order-summary-body">
+        <!-- ko foreach: elems() -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        <!-- /ko -->
+    </div>
+</div>

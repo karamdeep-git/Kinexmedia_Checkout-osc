@@ -1,0 +1,94 @@
+<li id="shipping" class="checkout-shipping-address osc-shipping-address">
+    <if args="!quoteIsVirtual">
+        <div class="osc-checkout-card osc-checkout-card--contact">
+            <div class="step-title" translate="'Contact Information'" data-role="title"></div>
+            <div class="step-content">
+                <each args="getRegion('customer-email')" render="" ></each>
+            </div>
+        </div>
+    </if>
+    <div class="osc-checkout-card osc-checkout-card--address">
+        <div class="step-title" translate="'Shipping Address'" data-role="title"></div>
+        <div id="checkout-step-shipping"
+             class="step-content"
+             data-role="content">
+
+        <each args="getRegion('address-list')" render="" ></each>
+        <each args="getRegion('address-list-additional-addresses')" render="" ></each>
+
+        <!-- Address form pop up -->
+        <if args="!isFormInline">
+            <div class="new-address-popup">
+                <button type="button"
+                        class="action action-show-popup"
+                        click="showFormPopUp"
+                        visible="!isNewAddressAdded()">
+                    <span translate="'New Address'"></span>
+                </button>
+            </div>
+            <div id="opc-new-shipping-address"
+                 visible="isFormPopUpVisible()"
+                 render="shippingFormTemplate"></div>
+        </if>
+
+        <each args="getRegion('before-form')" render="" ></each>
+
+        <!-- Inline address form -->
+        <render if="isFormInline" args="shippingFormTemplate"></render>
+
+        <div class="field choice osc-billing-same-as-shipping-block" if="!quoteIsVirtual">
+            <input type="checkbox"
+                   class="checkbox"
+                   id="osc-billing-same-as-shipping-shipping"
+                   data-bind="checked: oscBillingSame.isSameAsShipping" />
+            <label class="label" for="osc-billing-same-as-shipping-shipping">
+                <span data-bind="i18n: 'My billing and shipping address are the same'"></span>
+            </label>
+        </div>
+        </div>
+    </div>
+</li>
+
+<!-- Billing address section (rendered via LayoutProcessor) -->
+<each args="getRegion('billing-address-section')" render="" ></each>
+
+<!--Shipping method template-->
+<li id="opc-shipping_method"
+    class="checkout-shipping-method osc-shipping-method"
+    data-bind="blockLoader: isLoading"
+    role="presentation">
+    <div class="checkout-shipping-method">
+        <div class="step-title"
+             translate="'Shipping Methods'"
+             data-role="title"></div>
+
+        <each args="getRegion('before-shipping-method-form')" render="" ></each>
+
+        <div id="checkout-step-shipping_method"
+             class="step-content"
+             data-role="content"
+             role="tabpanel"
+             aria-hidden="false">
+            <form id="co-shipping-method-form"
+                  class="form methods-shipping"
+                  if="rates().length"
+                  submit="setShippingInformation"
+                  novalidate="novalidate">
+
+                <render args="shippingMethodListTemplate"></render>
+
+                <div id="onepage-checkout-shipping-method-additional-load">
+                    <each args="getRegion('shippingAdditional')" render="" ></each>
+                </div>
+                <div role="alert"
+                     if="errorValidationMessage().length"
+                     class="message notice">
+                    <span text="errorValidationMessage()"></span>
+                </div>
+            </form>
+            <div class="no-quotes-block"
+                 ifnot="rates().length > 0"
+                 translate="'Sorry, no quotes are available for this order at this time'"></div>
+        </div>
+    </div>
+</li>

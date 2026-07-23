@@ -1,0 +1,92 @@
+<!--
+/**
+ * Guest checkout email form — same as Magento_Checkout but without
+ * "You can create an account after checkout." under the email field.
+ */
+-->
+<!-- ko ifnot: isCustomerLoggedIn() -->
+
+<!-- ko foreach: getRegion('before-login-form') -->
+<!-- ko template: getTemplate() --><!-- /ko -->
+<!-- /ko -->
+<form class="form form-login" data-role="email-with-possible-login"
+      data-bind="submit:login"
+      method="post">
+    <p class="osc-contact-hint">
+        <span data-bind="i18n: 'Already have an account?'"></span>
+        &#32;
+        <a href="#" class="action osc-contact-login-link" data-bind="click: openCheckoutAuth">
+            <span data-bind="i18n: 'Click here to login'"></span>
+        </a>
+    </p>
+    <fieldset id="customer-email-fieldset" class="fieldset" data-bind="blockLoader: isLoading">
+        <div class="field required">
+            <label class="label" for="customer-email"><span data-bind="i18n: 'Email Address'"></span></label>
+            <div class="control _with-tooltip">
+                <input class="input-text"
+                       type="email"
+                       data-bind="
+                            textInput: email,
+                            hasFocus: emailFocused,
+                            afterRender: emailHasChanged,
+                            mageInit: {'mage/trim-input':{}}"
+                       name="username"
+                       data-validate="{required:true, 'validate-email':true}"
+                       id="customer-email"></input>
+                <!-- ko template: 'ui/form/element/helper/tooltip' --><!-- /ko -->
+            </div>
+            <div class="osc-email-field-notes">
+                <p class="note osc-email-note">
+                    <span data-bind="i18n: 'We\u0027ll send your order confirmation here.'"></span>
+                </p>
+                <p class="note osc-email-note">
+                    <span data-bind="i18n: 'You can create an account after checkout.'"></span>
+                </p>
+            </div>
+        </div>
+
+        <fieldset class="fieldset hidden-fields" data-bind="dimVisible: isPasswordVisible">
+            <div class="field">
+                <label class="label" for="customer-password"><span data-bind="i18n: 'Password'"></span></label>
+                <div class="control">
+                    <input class="input-text"
+                           data-bind="
+                                attr: {
+                                    placeholder: $t('Password'),
+                                }"
+                           type="password"
+                           name="password"
+                           id="customer-password"
+                           data-validate="{required:true}" autocomplete="off"></input>
+                    <span class="note" data-bind="i18n: 'You already have an account with us. Sign in or continue as guest.'"></span>
+                </div>
+
+            </div>
+            <!-- ko foreach: getRegion('additional-login-form-fields') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!-- /ko -->
+            <div class="actions-toolbar">
+                <input name="context" type="hidden" value="checkout"></input>
+                <div class="primary">
+                    <button type="submit" class="action login primary" data-action="checkout-method-login"><span data-bind="i18n: 'Login'"></span></button>
+                </div>
+                <div class="secondary">
+                    <a class="action remind" data-bind="attr: { href: forgotPasswordUrl }">
+                        <span data-bind="i18n: 'Forgot Your Password?'"></span>
+                    </a>
+                </div>
+            </div>
+        </fieldset>
+    </fieldset>
+</form>
+<!-- /ko -->
+
+<!-- ko if: isCustomerLoggedIn() -->
+<div class="osc-contact-logged-in">
+    <p class="osc-contact-logged-in__name" data-bind="text: getLoggedInContactName()"></p>
+    <p class="osc-contact-logged-in__email" data-bind="text: getLoggedInContactEmail()"></p>
+    <p class="osc-contact-logged-in__hint note">
+        <span data-bind="i18n: 'We\u0027ll send your order confirmation here.'"></span>
+    </p>
+</div>
+<!-- /ko -->
