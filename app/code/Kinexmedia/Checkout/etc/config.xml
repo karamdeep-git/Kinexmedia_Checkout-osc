@@ -6,10 +6,6 @@
             <checkout>
                 <!-- Core checkout features enabled by default. -->
                 <enable_osc>1</enable_osc>
-                <!-- When 1 + OSC on: restrict checkout to payment_allowlist codes (comma-separated, lowercase). -->
-                <!-- Default 0: use all methods enabled in Stores → Sales → Payment Methods (avoid empty checkout). -->
-                <enable_payment_allowlist>0</enable_payment_allowlist>
-                <payment_allowlist>checkmo,banktransfer,cashondelivery</payment_allowlist>
                 <enable_guest_checkout>1</enable_guest_checkout>
                 <enable_ajax_updates>1</enable_ajax_updates>
                 <enable_inline_cart_edit>1</enable_inline_cart_edit>

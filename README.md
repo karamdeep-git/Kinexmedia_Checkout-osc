@@ -21,7 +21,7 @@
 - **Discount code field** — show/hide the coupon code input on the checkout page.
 - **Newsletter opt-in** — optional subscription checkbox, processed on order placement.
 - **Order comments** — optional customer comment box, saved to the quote and carried onto the order.
-- **Payment method allow-list** — restrict checkout to a comma-separated list of payment method codes (e.g. `checkmo,banktransfer,cashondelivery`), layered on top of the standard Stores → Sales → Payment Methods configuration.
+- **Automatic payment methods** — checkout shows whatever payment methods are enabled under Stores → Configuration → Sales → Payment Methods; no separate allow-list to maintain.
 - **Configurable address fields** — show/hide individual address fields (company, telephone, region, etc.).
 - **Floating labels & inline validation** — modernized form styling and payment error handling out of the box.
 - CSRF-protected AJAX controllers for cart updates and checkout data (form-key validated).
@@ -80,8 +80,8 @@ In the Admin Panel, go to **Stores → Configuration → Kinexmedia → Kinexmed
 | Show Discount Code Field | Displays the coupon code input. | Yes |
 | Show Newsletter Subscription Checkbox | Displays a newsletter opt-in checkbox. | No |
 | Show Order Comments Box | Displays a free-text order comment box. | Yes |
-| Restrict Payment Methods | Limits checkout to the codes below. | No |
-| Allowed Payment Method Codes | Comma-separated, lowercase payment method codes. | `checkmo,banktransfer,cashondelivery` |
+
+Payment methods are **not** managed by this module — whatever you enable under **Stores → Configuration → Sales → Payment Methods** shows automatically on the one-step checkout page, same as core Magento.
 
 Address field visibility (first/last name, company, street, city, region, postcode, country, telephone) is controlled via `etc/config.xml` defaults and can be overridden per scope through `config.xml` or the Magento configuration system if exposed further.
 
@@ -106,12 +106,10 @@ app/code/Kinexmedia/Checkout/
 │   ├── ProcessNewsletter.php
 │   └── SaveOrderComment.php
 ├── Plugin/
-│   ├── Checkout/
-│   │   ├── CheckoutIndexPlugin.php
-│   │   ├── DefaultConfigProviderPlugin.php
-│   │   ├── GuestCheckoutPlugin.php
-│   │   └── LayoutProcessorPlugin.php
-│   └── Quote/PaymentMethodManagementPlugin.php
+│   └── Checkout/
+│       ├── CheckoutIndexPlugin.php
+│       ├── GuestCheckoutPlugin.php
+│       └── LayoutProcessorPlugin.php
 ├── etc/
 │   ├── acl.xml
 │   ├── adminhtml/system.xml

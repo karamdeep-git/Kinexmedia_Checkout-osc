@@ -30,16 +30,4 @@
                 sortOrder="10"/>
     </type>
 
-    <type name="Magento\Checkout\Model\DefaultConfigProvider">
-        <plugin name="kinexmedia_checkout_payment_allowlist"
-                type="Kinexmedia\Checkout\Plugin\Checkout\DefaultConfigProviderPlugin"
-                sortOrder="100"/>
-    </type>
-
-    <type name="Magento\Quote\Model\PaymentMethodManagement">
-        <plugin name="kinexmedia_checkout_payment_allowlist_quote"
-                type="Kinexmedia\Checkout\Plugin\Quote\PaymentMethodManagementPlugin"
-                sortOrder="100"/>
-    </type>
-
 </config>

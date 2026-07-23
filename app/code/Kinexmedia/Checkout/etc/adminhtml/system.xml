@@ -57,22 +57,6 @@
                         <field id="enable_osc">1</field>
                     </depends>
                 </field>
-                <field id="enable_payment_allowlist" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
-                    <label>Restrict Payment Methods</label>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>When Yes, checkout only shows the payment methods listed below (still subject to Stores &gt; Configuration &gt; Sales &gt; Payment Methods). When No, all store-enabled methods show.</comment>
-                    <depends>
-                        <field id="enable_osc">1</field>
-                    </depends>
-                </field>
-                <field id="payment_allowlist" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
-                    <label>Allowed Payment Method Codes</label>
-                    <comment>Comma-separated, lowercase payment method codes, e.g. "checkmo,banktransfer,cashondelivery".</comment>
-                    <depends>
-                        <field id="enable_osc">1</field>
-                        <field id="enable_payment_allowlist">1</field>
-                    </depends>
-                </field>
             </group>
         </section>
     </system>
