@@ -128,9 +128,6 @@ app/code/Kinexmedia/Checkout/
 ```
 
 ## Support
-
 Please open an [issue](../../issues) for bugs or feature requests.
-
 ## License
-
 Proprietary — © Kinexmedia. All rights reserved unless otherwise licensed.
